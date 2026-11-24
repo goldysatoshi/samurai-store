@@ -1,34 +1,33 @@
 "use client"; // クライアント（ブラウザ）側で動作
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useCart } from "@/hooks/useCart";
 
-// マイページ
-export default function AccountPage() {
+function AccountPageContent() {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id");
   const { clearCart } = useCart(); // カートクリア関数
-
+  
   // 決済成功時にカートを空にする
   useEffect(() => {
     if (sessionId) {
       clearCart();
     }
   }, [sessionId, clearCart]);
-
+  
   // メニュー項目の共通スタイル
   const menuItemStyle =
     "w-full flex items-center px-4 pt-4 border border-gray-300 rounded shadow-lg hover:ring-2 hover:ring-indigo-200 hover:shadow-xl hover:bg-gray-100";
-
+  
   // クエリパラメータに応じたメッセージを設定
   const message = searchParams.get("edited")
     ? "会員情報を編集しました。"
     : searchParams.get("password-changed")
       ? "パスワードを変更しました。"
       : null;
-
+  
   return (
     <>
       {sessionId && (
@@ -53,28 +52,28 @@ export default function AccountPage() {
               </p>
             </div>
           </Link>
-
+  
           <Link href="/account/password" className={menuItemStyle}>
             <div className="flex flex-col text-left">
               <h2 className="mt-0 font-medium">パスワード変更</h2>
               <p className="text-gray-600">パスワードを変更できます</p>
             </div>
           </Link>
-
+  
           <Link href="/account/orders" className={menuItemStyle}>
             <div className="flex flex-col text-left">
               <h2 className="mt-0 font-medium">注文履歴</h2>
               <p className="text-gray-600">注文履歴を確認できます</p>
             </div>
           </Link>
-
+  
           {/* <Link href="/account/favorites" className={menuItemStyle}>
             <div className="flex flex-col text-left">
               <h2 className="mt-0 font-medium">お気に入り商品の確認</h2>
               <p className="text-gray-600">お気に入りの商品を確認できます</p>
             </div>
           </Link> */}
-
+  
           <form method="POST" action="/api/auth/logout">
             <button type="submit" className={menuItemStyle}>
               <div className="flex flex-col text-left">
@@ -86,5 +85,14 @@ export default function AccountPage() {
         </div>
       </main>
     </>
+  );
+}
+
+// マイページ
+export default function AccountPage() {
+  return (
+    <Suspense fallback={<div>読み込み中...</div>}>
+      <AccountPageContent />
+    </Suspense>
   );
 }

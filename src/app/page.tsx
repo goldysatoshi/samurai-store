@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import { type ProductData } from "@/types/product";
@@ -11,9 +11,9 @@ import { type ProductData } from "@/types/product";
 type Product = Pick<
   ProductData,
   "id" | "name" | "price" | "image_url" | "review_avg" | "review_count"
->;
+  >;
 
-export default function Home() {
+function HomeContent() {
   // 商品データを保持するための状態
   const [pickUp, setPickUp] = useState<Product[]>([]);
   const [newArrival, setNewArrival] = useState<Product[]>([]);
@@ -135,5 +135,13 @@ const message =
         </section>
       </main>
     </div>
+  );
+  }
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div>読み込み中...</div>}>
+      <HomeContent />
+    </Suspense>
   );
 }

@@ -29,9 +29,9 @@ export default function Footer() {
 
         <div>
           <h3 className="text-xl mb-4">お問い合わせ</h3>
-          <p>
+          {/* <p>
             <Link href="/contact">お問い合わせはこちら</Link>
-          </p>
+          </p> */}
           <div className="flex space-x-4 mt-4">
             <Image
               src="/icons/facebook-icon.png"

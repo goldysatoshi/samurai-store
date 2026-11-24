@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from "next/navigation";
 import { useCart } from "@/hooks/useCart";
 import { type AuthUser } from '@/lib/auth';
@@ -12,7 +12,7 @@ export interface HeaderProps {
 }
 
 // 共通ヘッダー
-export default function Header({ user }: HeaderProps) {
+function HeaderContent({ user }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false); // メニュー開閉状態
   const menuRef = useRef<HTMLDivElement>(null); // メニューのDOM参照用
   // メニューを閉じる関数
@@ -85,14 +85,14 @@ export default function Header({ user }: HeaderProps) {
                 商品一覧
               </Link>
             </li>
-            <li>
+            {/* <li>
               <Link
                 href="/contact"
                 className="block w-[120px] py-3 hover:bg-gray-200 rounded-sm"
               >
                 お問い合わせ
               </Link>
-            </li>
+            </li> */}
           </ul>
         </nav>
 
@@ -189,5 +189,13 @@ export default function Header({ user }: HeaderProps) {
         </div>
       </div>
     </header>
+  );
+}
+
+export default function Header({ user }: HeaderProps) {
+  return (
+    <Suspense fallback={<div>読み込み中...</div>}>
+      <HeaderContent user={user} />
+    </Suspense>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import HeaderWithAuth from "@/components/HeaderWithAuth";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import Header from "@/components/Header"; // Headerコンポーネント
 import Footer from "@/components/Footer"; // Footerコンポーネント
@@ -20,11 +19,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "SAMURAI Store",
-  description: "最新のトレンドとテクノロジーを取り入れたアイテムをお届けします。",
+  description:
+    "最新のトレンドとテクノロジーを取り入れたアイテムをお届けします。",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const user = await getAuthUser();
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
@@ -32,7 +35,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
-          <Suspense fallback={<Header user={null} />}>
+          <Suspense fallback={<div>ヘッダー読み込み中...</div>}>
             <HeaderWithAuth />
           </Suspense>
           {children}
@@ -41,4 +44,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </body>
     </html>
   );
+}
+
+async function HeaderWithAuth() {
+  const user = await getAuthUser();
+
+  return <Header user={user} />;
 }

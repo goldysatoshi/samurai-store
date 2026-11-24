@@ -20,7 +20,7 @@ const adminPages = [
 ];
 
 // リクエスト受信時に実行されるミドルウェア
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // 現在のURLパスが、保護ページのいずれかに該当するかチェック

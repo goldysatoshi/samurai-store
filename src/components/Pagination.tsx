@@ -1,6 +1,7 @@
 "use client"; // クライアント（ブラウザ）側で動作
 
 import React from "react";
+import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 // ページネーション共通コンポーネントに渡すデータ（props）の型定義
@@ -10,7 +11,7 @@ interface PaginationProps {
 }
 
 // ページネーション共通コンポーネント
-export default function Pagination({
+function PaginationContent({
   currentPage,
   totalPages,
 }: PaginationProps) {
@@ -75,5 +76,16 @@ export default function Pagination({
         &gt;
       </button>
     </nav>
+  );
+}
+
+export default function Pagination({
+  currentPage,
+  totalPages,
+}: PaginationProps) {
+  return (
+    <Suspense fallback={<div>読み込み中...</div>}>
+      <PaginationContent currentPage={currentPage} totalPages={totalPages} />
+    </Suspense>
   );
 }
