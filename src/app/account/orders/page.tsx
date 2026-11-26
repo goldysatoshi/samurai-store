@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { OrderData } from "@/app/api/orders/route";
+import type { OrderData } from "@/app/api/orders/route";
 
 // 注文履歴一覧ページ
 export default function OrdersPage() {

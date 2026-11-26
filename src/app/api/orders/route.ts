@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { unstable_rethrow } from 'next/navigation';
 import { executeQuery } from '@/lib/db';
 import { getAuthUser, type AuthUser } from '@/lib/auth';
 
@@ -84,7 +85,12 @@ export async function GET() {
     const orders = Array.from(ordersMap.values());
     return NextResponse.json({ orders });
   } catch (err) {
-    console.error('注文取得エラー：', err);
-    return NextResponse.json({ message: 'サーバーエラーが発生しました。' }, { status: 500 });
+    unstable_rethrow(err);
+
+  console.error('注文取得エラー：', err);
+  return NextResponse.json(
+    { message: 'サーバーエラーが発生しました。' },
+    { status: 500 }
+  );
   }
 }

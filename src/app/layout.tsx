@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
-import Header from "@/components/Header"; // Headerコンポーネント
-import Footer from "@/components/Footer"; // Footerコンポーネント
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { getAuthUser } from "@/lib/auth";
 import { CartProvider } from "@/hooks/useCart";
 
@@ -35,10 +35,20 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
+          {/* 認証情報を取得するHeader */}
           <Suspense fallback={<div>ヘッダー読み込み中...</div>}>
             <HeaderWithAuth />
           </Suspense>
-          {children}
+
+          {/* ページ本体 */}
+          <Suspense
+            fallback={
+              <div className="text-center py-10">ページ読み込み中...</div>
+            }
+          >
+            {children}
+          </Suspense>
+
           <Footer />
         </CartProvider>
       </body>
