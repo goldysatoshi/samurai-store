@@ -109,7 +109,7 @@ function HeaderContent({ user }: HeaderProps) {
               className="border border-gray-300 rounded-md py-1 px-3 text-sm focus:ring-2 focus:ring-indigo-500"
             />
           </form>
-          <Link href="/favorites">
+          {/* <Link href="/favorites">
             <Image
               src="/icons/heart-icon.svg"
               alt="Favorites"
@@ -117,7 +117,7 @@ function HeaderContent({ user }: HeaderProps) {
               height={24}
               className="w-6 h-6"
             />
-          </Link>
+          </Link> */}
           <Link href="/cart" className="relative">
             <Image
               src="/icons/cart-icon.svg"
